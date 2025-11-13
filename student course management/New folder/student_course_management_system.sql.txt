@@ -1,0 +1,57 @@
+-- Student Course Management System SQL Project
+
+CREATE DATABASE StudentDB;
+USE StudentDB;
+
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    gender CHAR(1),
+    date_of_birth DATE,
+    email VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_name VARCHAR(100) NOT NULL,
+    course_code VARCHAR(10) UNIQUE NOT NULL,
+    instructor_name VARCHAR(100),
+    credits INT CHECK (credits BETWEEN 1 AND 5)
+);
+
+CREATE TABLE Enrollments (
+    enrollment_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT,
+    course_id INT,
+    enrollment_date DATE DEFAULT (CURRENT_DATE),
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+CREATE TABLE Grades (
+    grade_id INT PRIMARY KEY AUTO_INCREMENT,
+    enrollment_id INT,
+    grade CHAR(2) CHECK (grade IN ('A', 'B', 'C', 'D', 'E', 'F')),
+    FOREIGN KEY (enrollment_id) REFERENCES Enrollments(enrollment_id)
+);
+
+INSERT INTO Students (first_name, last_name, gender, date_of_birth, email)
+VALUES
+('Ashwanth', 'Ashok', 'M', '2002-06-15', 'ashwanth@example.com'),
+('Priya', 'Kumar', 'F', '2001-11-02', 'priya.k@example.com'),
+('Ravi', 'Shankar', 'M', '2003-03-20', 'ravi.s@example.com');
+
+INSERT INTO Courses (course_name, course_code, instructor_name, credits)
+VALUES
+('Database Systems', 'CS101', 'Dr. Meena', 4),
+('Java Programming', 'CS102', 'Mr. Raj', 3),
+('Computer Networks', 'CS103', 'Dr. Anitha', 4);
+
+INSERT INTO Enrollments (student_id, course_id)
+VALUES
+(1, 1), (1, 2), (2, 3), (3, 1);
+
+INSERT INTO Grades (enrollment_id, grade)
+VALUES
+(1, 'A'), (2, 'B'), (3, 'A'), (4, 'C');
